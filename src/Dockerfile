@@ -5,10 +5,10 @@ COPY pyproject.toml pyproject.toml
 COPY shinobi/ shinobi/
 COPY uv.lock uv.lock
 ENV UV_PYTHON_INSTALL_DIR=/home/shinobi/.uv-python
-RUN apk add --no-cache python3=3.14.8-r0 uv=0.11.19-r0 && \
-    apk upgrade --no-cache libcrypto3 libssl3 zlib &&\
+RUN apk add --no-cache python3=3.14.11-r0 uv=0.11.19-r2 && \
+    apk upgrade --no-cache libcrypto3 libssl3 zlib busybox busybox-binsh ssl_client busybox busybox-binsh ssl_client &&\
     uv sync --frozen --python /usr/bin/python3 && \
-    uv run python -m pip uninstall pip -y || true &&\
+    (uv run python -m pip uninstall pip -y || true) &&\
     addgroup -g 1000 shinobi &&\
     adduser -D -G shinobi -u 1000 shinobi -h /home/shinobi/ &&\
     mkdir -p /home/shinobi/workspace &&\
